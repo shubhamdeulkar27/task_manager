@@ -33,7 +33,7 @@ class TaskSerializer(serializers.ModelSerializer):
         }
     )
 
-    completed = StrictBooleanField()
+    # completed = StrictBooleanField()
 
     due_date = serializers.DateField(
         required = False,
@@ -44,9 +44,9 @@ class TaskSerializer(serializers.ModelSerializer):
         }
     )
 
-    priority = serializers.ChoiceField(
-        choices=["low", "medium", "high"]
-    )
+    # priority = serializers.ChoiceField(
+    #     choices=["low", "medium", "high"]
+    # )
 
     class Meta:
         model = Task

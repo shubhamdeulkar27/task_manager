@@ -1,5 +1,33 @@
 from rest_framework.response import Response
 
+def validate_subtasks(serializer_class, subtasks):
+    """
+    Validate all generated subtask dictionaries.
+
+    Returns:
+        (serializers, errors)
+    """
+
+    serializers = []
+    errors = []
+
+    for index, subtask_data in enumerate(subtasks):
+        
+        serializer = serializer_class(data=subtask_data)
+        if not serializer.is_valid():
+
+            item_errors = get_serializer_error_details(
+                serializer.errors
+            )
+
+            for error in item_errors:
+                error["field"] = (
+                    f"subtasks[{index}].{error['field']}"
+                )
+            errors.extend(item_errors)
+        serializers.append(serializer)
+    return serializers, errors
+
 def error_response(code, message, details, status):
      return Response(
         {
